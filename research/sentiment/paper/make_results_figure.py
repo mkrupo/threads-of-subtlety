@@ -68,8 +68,6 @@ def main():
     left.set_axisbelow(True)
     left.set_xlabel("Macro-F1 on 16,000 held-out Amazon reviews (higher is better)")
     left.set_title("Where every model lands", loc="left", fontsize=12, fontweight="bold", color=INK)
-    left.text(0.86, -0.55, "Coloured dots: the four RST standards (key on the right). "
-              "Random guessing scores 0.50, off this scale.", fontsize=8.5, color=INK2, va="bottom")
 
     # Right panel: fine's advantage over coarse as training data grows.
     sizes = curve["sizes"]
@@ -84,7 +82,7 @@ def main():
     right.axhline(0, color=INK2, linewidth=1, linestyle=(0, (4, 3)), zorder=2)
     right.text(5600, -0.15, "no difference", fontsize=8.5, color=INK2, va="top", ha="center")
     right.axvline(1600, color=GRID, linewidth=6, zorder=1)
-    right.text(1600, 4.25, "earlier 2,000-review\nexperiment", fontsize=8.5, color=INK2, ha="center", va="top")
+    right.text(1750, 4.25, "earlier 2,000-review\nexperiment", fontsize=8.5, color=INK2, ha="left", va="top")
     right.set_xscale("log", base=2)
     right.set_xticks(numeric)
     right.set_xticklabels(["1k", "2k", "4k", "8k", "12.8k"])
@@ -95,18 +93,21 @@ def main():
     right.set_axisbelow(True)
     right.set_xlabel("Training reviews per fold (log scale)")
     right.set_ylabel("Fine labels better by (log-loss × 10⁻³)")
-    right.set_title("Fine labels pay off once there is enough data", loc="left", fontsize=12,
+    right.set_title("Fine labels pay off with more data", loc="left", fontsize=12,
                     fontweight="bold", color=INK)
     right.legend(loc="lower right", frameon=False, fontsize=8.5, ncol=2)
 
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    fig.text(0.01, 0.035, "Coloured dots and lines: the four RST standards. Random guessing scores 0.50, "
+             "off the left panel's scale.", fontsize=8.5, color=INK2)
     fig.text(0.01, 0.005, "Amazon Reviews '23 confirmation cohort, five-fold held-out predictions. "
              "Fine beat coarse in all four standards at full size (Holm p ≤ .014). "
              "Source: research/sentiment/results/amazon-confirm-*-v1.json",
              fontsize=8, color=INK2)
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
     OUT.mkdir(parents=True, exist_ok=True)
     for suffix in ("png", "pdf"):
-        fig.savefig(OUT / f"amazon-results.{suffix}", dpi=200, facecolor="white")
+        fig.savefig(OUT / f"amazon-results.{suffix}", dpi=200, facecolor="white", bbox_inches="tight",
+                    pad_inches=0.15)
     print(f"Wrote {OUT}/amazon-results.png and .pdf")
 
 
