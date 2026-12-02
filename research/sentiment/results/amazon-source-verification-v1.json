@@ -1,0 +1,27 @@
+{
+  "hf_dataset": "McAuley-Lab/Amazon-Reviews-2023",
+  "hf_revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+  "files": {
+    "All_Beauty": {
+      "decompressed_sha256": "36ca7c48440a8247b2dca0174d095238422b506a8a80c114dca722b7715f1c94",
+      "bytes": 326611506,
+      "matches_hf_revision": true
+    },
+    "Appliances": {
+      "decompressed_sha256": "d9dd03aa9be0c8e6fea66d8ce99a7e5b359e272d6323186c1aa80f6d36af1dab",
+      "bytes": 929451412,
+      "matches_hf_revision": true
+    },
+    "Musical_Instruments": {
+      "decompressed_sha256": "63aee24d5b9eaf0069cf638703e2d62eb80fde5d2c00ca3d29881d645f6214b3",
+      "bytes": 1557845107,
+      "matches_hf_revision": true
+    },
+    "Software": {
+      "decompressed_sha256": "dc119f99c466a39a09e2513c9e48eb5821fb42b1459f3026bcf71b08e6770741",
+      "bytes": 1869151448,
+      "matches_hf_revision": true
+    }
+  },
+  "all_match": true
+}
