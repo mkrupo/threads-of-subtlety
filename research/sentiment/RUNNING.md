@@ -1289,3 +1289,45 @@ uv run --project research/sentiment --locked --no-sync python -B -m research.sen
   --roberta-predictions $RUN/baselines/roberta-base/output/predictions.jsonl \
   --roberta-report $RUN/baselines/roberta-base/output/report.json --output $RUN/baselines/comparison.json
 ```
+
+## HC3 motif features on the confirmation cohort
+
+Added on 2026-12-02 for one appendix table. This analysis is descriptive and
+separate from the pre-registered results. It applies the paper's HC3 pipeline
+unchanged to sentiment: M3 motif frequency and weighted average depth
+(MF+WAD) from a training-fold catalog, fine or projected to the canonical
+coarse maps. Two classifiers are fitted:
+
+- **Logistic regression,** with C chosen on inner folds, as in `motif_sfu.py`.
+- **Random forest,** as in the HC3 RF comparison: 100 trees, scikit-learn
+  defaults, threshold 0.5, no tuning.
+
+Before running on the cohort, a rehearsal on the 2,000-review exploration
+cohort reproduced all eight published LR motif macro-F1 values exactly.
+[Report](results/amazon-confirm-motifs-report-v1.json)
+
+| Standard | Motifs fine / coarse | LR macro-F1 fine / coarse | RF macro-F1 fine / coarse |
+|---|---:|---:|---:|
+| PCC | 70 / 43 | .638 / .630 | .628 / .616 |
+| NLDT | 74 / 45 | .637 / .629 | .620 / .614 |
+| GUM/eRST | 89 / 48 | .649 / .631 | .639 / .622 |
+| RST-DT | 155 / 68 | .638 / .629 | .635 / .607 |
+
+Structure-only features carry little sentiment signal. They reach .61–.65
+macro-F1, against .88 for the relation-gate model, which weights clause
+sentiment by relation. Fine motifs still beat coarse ones in macro-F1 by
+0.6–2.8 points. Seven of eight paired intervals survive Holm adjustment; RF
+on NLDT has Holm p = .076. This is the same direction as the HC3 table, and
+the fine catalog sizes are close to the HC3 ones (70, 74, 90 and 161). On the
+2,000-review exploration cohort the same comparison was mixed. One log-loss
+exception: LR on RST-DT has worse log-loss with fine motifs (.6586 against
+.6508), although its macro-F1 is higher.
+
+The run used commit `41b618e`, remote directory
+`/scratch/threads-of-subtlety/cohort-motifs-v1`, and
+`run-cohort-motifs.sh`. On the shared host it was capped at one BLAS thread,
+4 random-forest workers and nice 10, and took 30 minutes.
+
+```bash
+bash launch-detached.sh RUN_DIR run-cohort-motifs.sh   # RUN_DIR holds code/ = git archive
+```
