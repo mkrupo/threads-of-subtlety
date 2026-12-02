@@ -42,7 +42,7 @@ committed record.
 
 | Step | Rule | Reason |
 |---|---|---|
-| Categories | All_Beauty, Appliances, Musical_Instruments, Software | **Rationale not recorded; to be decided** (see below) |
+| Categories | All_Beauty, Appliances, Musical_Instruments, Software | Four different product types; fixed during exploration (see below) |
 | Date | Written on or after 2022-01-01 (UTC) | The frozen CardiffNLP scorer was trained on tweets up to the end of 2021, so review texts cannot overlap its training period |
 | Label | 1–2 stars negative, 4–5 stars positive; 3 stars dropped | Clear binary polarity; 3-star reviews are mixed |
 | Order | Visit candidates in the order of a SHA-256 hash of (seed 42, category, reviewer, product, timestamp, text) and take the first eligible ones | A fixed, file-order-independent pseudo-random sample that anyone can reproduce |
@@ -73,24 +73,21 @@ reviewer or product goes to which stratum.
 - **Folds.** Five outer folds and four inner folds, stratified by category ×
   polarity, seed 42 (`corpus.build_splits`).
 
-## Open decision: why these four categories
+## Categories (decided 2026-12-02)
 
-The repository does not record why All_Beauty, Appliances,
-Musical_Instruments and Software were chosen, and no rationale can be
-recovered from the earlier sessions. Before the paper states one, Max should
-decide which reason is true. Possible framings (unverified):
-
-- Four different product types: personal care, household appliances,
-  hobby equipment and software.
-- Categories small enough to download and process quickly.
-
-Whatever the reason, the paper should state that the categories were fixed
+An agent chose All_Beauty, Appliances, Musical_Instruments and Software when
+the exploration cohort was built. The repository records no selection
+criterion, so the paper does not claim one. It describes the categories as
+four different product types (personal care, household appliances, musical
+equipment and software). It also states the fact that matters for the
+confirmation: the categories, like every other sampling rule, were fixed
 before any model was fitted on the confirmation cohort.
 
 ## Suggested dataset sentence for the paper
 
 > We sample English reviews from Amazon Reviews '23 (Hou et al., 2024;
-> Hugging Face revision 2b6d039) in four categories, written from 2022
+> Hugging Face revision 2b6d039) in four product categories (beauty,
+> appliances, musical instruments and software), written from 2022
 > onward, i.e., after the training period of the sentiment scorer. One- and
 > two-star reviews are negative and four- and five-star reviews positive.
 > Reviews have 40–160 subword tokens, so each receives a single RST tree.

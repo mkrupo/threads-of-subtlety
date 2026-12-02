@@ -286,3 +286,22 @@
   confirmation. A zero-shot LLM baseline on the university Jarvis Qwen
   deployment was dropped because the configured endpoint returned HTTP 404.
   [Baselines](RUNNING.md#baselines-on-the-confirmation-cohort)
+
+## 2026-12-02 — Amazon provenance, categories, upstream check, motif row
+
+- **Data version.** The four Amazon '23 category files are byte-identical to
+  Hugging Face `McAuley-Lab/Amazon-Reviews-2023` at revision `2b6d039`. The
+  k-core benchmark files have no review text and were not used.
+  [AMAZON_DATA](AMAZON_DATA.md)
+- **Categories.** An agent selected them during exploration, and no
+  criterion was recorded. The paper describes them as four product types and
+  claims no selection principle.
+- **Upstream check.** Max's colleague's repository was fetched. Branch
+  `research/unirst2-canonical` is unchanged at `f06309b`, the pinned
+  revision for maps and HC3 protocols. Branch `feature/ettin-dmrst`
+  (`83304b5`, 2026-11-24) reuses the same GUM fine-to-parent map and the same
+  LR and RF protocol files.
+- **Motif row.** The HC3 pipeline (M3 MF+WAD with LR, and RF with 100 trees)
+  runs on the 16,000-review cohort for one appendix table. It is descriptive
+  and kept separate from the pre-registered results. On the shared GPU host
+  it is capped at 4 cores and nice 10.
