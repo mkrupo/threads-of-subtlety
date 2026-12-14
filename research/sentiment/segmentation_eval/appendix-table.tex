@@ -1,0 +1,27 @@
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{llrrrr}
+    \hline
+    Target ($n$) & EDUs & Seg & Span & Rel & Full \\
+    \hline
+    RST-DT (38) & Native & 97.85 & 73.94 & 54.01 & 52.47 \\
+     & PCC & 95.82 & 70.14 & 50.52 & 48.88 \\
+    GUM (30) & Native & 95.31 & 68.15 & 49.40 & 48.25 \\
+     & PCC & 92.77 & 63.82 & 44.64 & 43.56 \\
+    NLDT (12) & Native & 97.32 & --- & --- & --- \\
+     & PCC & 97.46 & --- & --- & --- \\
+    \hline
+    RST-DT$^{\ast}$ (38) & Native & 96.53 & 72.62 & 47.33 & 46.91 \\
+     & PCC & 95.82 & 71.25 & 45.32 & 44.96 \\
+    eRST$^{\ast}$ (30) & Native & 95.19 & 68.26 & 44.92 & 44.72 \\
+     & PCC & 92.77 & 63.79 & 40.98 & 40.71 \\
+    \hline
+  \end{tabular}
+  \caption{Micro-F1 (\%) on paired test documents. Each pair uses the same
+  parser checkpoint with native or shared PCC EDU boundaries.
+  $^\ast$ marks fine-tuned checkpoints. The GUM/eRST subset excludes two
+  documents with masked text. NLDT scores use the available gold boundaries.}
+  \label{tab:pcc-segmentation}
+\end{table}

@@ -1,0 +1,165 @@
+[
+  {
+    "corpus": "RST-DT",
+    "checkpoint": "Released",
+    "run": "original3-full-stock-eng.rst.rstdt",
+    "documents": 38,
+    "gold_edus": 2346,
+    "exact_native_boundary_replay": 38,
+    "public_from_edus": {
+      "wsj_0602": true,
+      "wsj_0607": true,
+      "wsj_0616": true
+    },
+    "docs_with_changed_boundaries": 24,
+    "native": {
+      "seg": 97.84537389100126,
+      "span": 73.93731215113782,
+      "relation": 54.01459854014598,
+      "nuclearity": 63.41777586947188,
+      "full": 52.46887075998282
+    },
+    "pcc": {
+      "seg": 95.82331073693418,
+      "span": 70.13564598621304,
+      "relation": 50.52257060262397,
+      "nuclearity": 59.4618634645319,
+      "full": 48.87702913053146
+    },
+    "delta": {
+      "seg": -2.0220631540670837,
+      "span": -3.8016661649247823,
+      "relation": -3.4920279375220105,
+      "nuclearity": -3.95591240493998,
+      "full": -3.591841629451359
+    }
+  },
+  {
+    "corpus": "GUM",
+    "checkpoint": "Released",
+    "run": "paired-full-stock-eng.erst.gum",
+    "documents": 30,
+    "gold_edus": 3518,
+    "exact_native_boundary_replay": 30,
+    "public_from_edus": {
+      "GUM_academic_discrimination": true,
+      "GUM_academic_eegimaa": true,
+      "GUM_bio_dvorak": false
+    },
+    "docs_with_changed_boundaries": 30,
+    "native": {
+      "seg": 95.30983513359863,
+      "span": 68.14793577981652,
+      "relation": 49.397935779816514,
+      "nuclearity": 56.02064220183486,
+      "full": 48.25114678899082
+    },
+    "pcc": {
+      "seg": 92.7743086529884,
+      "span": 63.81638163816382,
+      "relation": 44.644464446444644,
+      "nuclearity": 51.81518151815182,
+      "full": 43.56435643564357
+    },
+    "delta": {
+      "seg": -2.53552648061023,
+      "span": -4.331554141652703,
+      "relation": -4.75347133337187,
+      "nuclearity": -4.205460683683043,
+      "full": -4.686790353347256
+    }
+  },
+  {
+    "corpus": "NLDT",
+    "checkpoint": "Released",
+    "run": "verified5-full-stock-nld.rst.nldt",
+    "documents": 12,
+    "gold_edus": 338,
+    "exact_native_boundary_replay": 12,
+    "public_from_edus": {
+      "AD18_Nestle": true,
+      "AD19_Menzis": true,
+      "AD20_NRC_Focus": true
+    },
+    "docs_with_changed_boundaries": 3,
+    "native": {
+      "seg": 97.32142857142857
+    },
+    "pcc": {
+      "seg": 97.45889387144993
+    },
+    "delta": {
+      "seg": 0.13746530002136126
+    }
+  },
+  {
+    "corpus": "RST-DT",
+    "checkpoint": "Fine-tuned",
+    "run": "original3-full-fine-eng.rst.rstdt",
+    "documents": 38,
+    "gold_edus": 2346,
+    "exact_native_boundary_replay": 38,
+    "public_from_edus": {
+      "wsj_0602": false,
+      "wsj_0607": true,
+      "wsj_0616": true
+    },
+    "docs_with_changed_boundaries": 27,
+    "native": {
+      "seg": 96.5274906986358,
+      "span": 72.61654766904661,
+      "relation": 47.333053338933226,
+      "nuclearity": 63.33473330533389,
+      "full": 46.91306173876523
+    },
+    "pcc": {
+      "seg": 95.82331073693418,
+      "span": 71.24749833222148,
+      "relation": 45.31910162330443,
+      "nuclearity": 61.06293084278408,
+      "full": 44.96330887258172
+    },
+    "delta": {
+      "seg": -0.7041799617016267,
+      "span": -1.3690493368251282,
+      "relation": -2.0139517156287994,
+      "nuclearity": -2.2718024625498145,
+      "full": -1.949752866183509
+    }
+  },
+  {
+    "corpus": "eRST",
+    "checkpoint": "Fine-tuned",
+    "run": "verified4-full-fine-eng.erst.gum",
+    "documents": 30,
+    "gold_edus": 3518,
+    "exact_native_boundary_replay": 30,
+    "public_from_edus": {
+      "GUM_academic_discrimination": true,
+      "GUM_academic_eegimaa": true,
+      "GUM_bio_dvorak": false
+    },
+    "docs_with_changed_boundaries": 30,
+    "native": {
+      "seg": 95.18807665010645,
+      "span": 68.2605583392985,
+      "relation": 44.92483894058697,
+      "nuclearity": 57.00787401574803,
+      "full": 44.724409448818896
+    },
+    "pcc": {
+      "seg": 92.7743086529884,
+      "span": 63.786378637863784,
+      "relation": 40.98409840984098,
+      "nuclearity": 52.62526252625263,
+      "full": 40.714071407140715
+    },
+    "delta": {
+      "seg": -2.4137679971180575,
+      "span": -4.474179701434714,
+      "relation": -3.940740530745991,
+      "nuclearity": -4.382611489495403,
+      "full": -4.010338041678182
+    }
+  }
+]
